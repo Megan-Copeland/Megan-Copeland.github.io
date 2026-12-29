@@ -29,7 +29,7 @@ The site has been converted from a single-section-at-a-time layout to a fully sc
 
 ## Files Modified
 - `index.html` — all content changes
-- `assets/css/style.css` — scrollable layout CSS
+- `assets/css/style.css` — scrollable layout CSS; background-image overlay
 - `assets/js/main.js` — scroll-based navigation JS
 - `portfolio-details.html` — replaced with redirect to index.html
 - `context.md` — this file
@@ -51,6 +51,7 @@ The site has been converted from a single-section-at-a-time layout to a fully sc
 - Location: "Texas" → "Waco, TX" in both the About list and the Contact info-box
 - Experience: columns swapped (writing/industry left, research right); added Technical Writer — Universal Diagnostics (2026 – Present); "Doctoral Researcher & Research Assistant" → "Graduate Research Assistant" to match the resume, plus the 20-person/63,000-record literature synthesis line; GSA Peer Reviewer "2025 – Present" → "2025 – 2026" and moved to past tense
 - Research: bioRxiv preprint retitled to "Dismantling the Paradigms of Chromosomal Stasis" (same link)
+- Background image (`assets/img/bg1.jpg`, chromosomes + skull): kept, but dimmed with a 50% dark overlay in `body::before` in style.css so the name, tagline and nav read clearly over it. The image file is untouched — adjust or delete the `linear-gradient` layer to change or undo. Bumped the style.css cache-buster to `?v=6` in index.html.
 - Skills: added technical/regulatory writing, editing & review, scientific communication, and a Tools row (Word/Excel/PowerPoint, Adobe Acrobat, QT9, Confluence, Editorial Manager, ScholarOne); added RMarkdown
 
 ## Remaining / Future Improvements

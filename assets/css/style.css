@@ -19,7 +19,10 @@ body {
 body::before {
   content: "";
   position: fixed;
-  background: #040404 url("../img/bg1.jpg") top right no-repeat;
+  /* Dark overlay over the background image so the name, tagline and nav stay
+     legible against it. Raise/lower the 0.5 values to dim more or less;
+     remove the linear-gradient layer entirely to show the image at full strength. */
+  background: linear-gradient(rgba(4, 4, 4, 0.5), rgba(4, 4, 4, 0.5)), #040404 url("../img/bg1.jpg") top right no-repeat;
   background-size: cover;
   left: 0;
   right: 0;
