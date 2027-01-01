@@ -131,20 +131,17 @@ Measured, not eyeballed. Before → after, at a 1400px viewport:
   carousel (`ul.about-contact`). Column content heights are now 457 vs 447 — effectively level.
 - **Projects intro**: had `max-width: 820px` inside a 1320px container, stopping ~500px short
   of the right margin. Max-width removed; it now runs flush with the cards.
-- **Project cards**: the figures differed by ~171px in natural height, so the headings sat at
-  different levels. `.project-figure` is now a fixed frame with the image centred and
-  contained — headings align, cards are equal height, nothing is cropped. Below 991px the
-  cards stack, so the frame collapses to `auto` (a fixed height there would only add empty
-  space under the wide diagram).
+- **Project cards → rows** (revised Jan 2027): first tried a fixed-height figure frame so the
+  three cards lined up side by side, but with very different image shapes (portrait poster,
+  2.3:1 network diagram, landscape wood slab) any shared frame left empty bands — 203px wasted
+  inside the diagram's frame at three-across. The section is now **one project per row**
+  (`.project-rows` / `.project-row`), image beside text.
 
-  The frame is **260px**, chosen by measurement rather than taste: with three cards across,
-  the very wide network diagram wasted 203px inside a 360px frame, 123px at 280px, and 83px
-  at 260px. Going lower starts shrinking the poster too much. If a project is ever added or
-  removed, re-check this number — it depends on the card width, which depends on how many
-  cards share the row.
+  Because rows are independent, nothing has to line up between them. Each figure is set to the
+  same **height** (300px) and takes whatever width that implies, so the rows share a rhythm
+  with zero wasted space inside any figure. The text is vertically centred against the image,
+  since it is usually shorter. Below 991px the row stacks and the image goes full width.
 
-- **Third project added** (Jan 2027): Middle-earth map in pyrography. The section moved from
-  two `col-lg-6` cards to three `col-lg-4` so nothing is orphaned on its own row.
 - **Education/CV**: Education alone left ~390px of gap beside Skills + Awards. Awards moved to
   the left column under Education; imbalance 435 → 223.
 

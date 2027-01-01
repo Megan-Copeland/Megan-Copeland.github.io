@@ -1410,22 +1410,7 @@ section .container {
   margin-bottom: 28px;
 }
 
-.project-card {
-  padding: 20px;
-  margin-bottom: 24px;
-  background: rgba(255, 255, 255, 0.06);
-  border-radius: 4px;
-  height: 100%;
-}
-
-.project-figure {
-  margin-bottom: 16px;
-  background: rgba(255, 255, 255, 0.08);
-  border-radius: 3px;
-  overflow: hidden;
-}
-
-.project-card h4 {
+.project-row h4 {
   font-size: 18px;
   font-weight: 600;
   text-transform: uppercase;
@@ -1466,31 +1451,69 @@ section .container {
 }
 
 /*--------------------------------------------------------------
-# Projects: equal-height figure frames
+# Projects: full-width rows
 --------------------------------------------------------------*/
-/* The three figures have very different shapes: a portrait poster, a very wide
-   network diagram, and a landscape wood slab. Left at natural heights their
-   headings sat at different levels. A fixed frame lines all three up, with each
-   image centred and never cropped. 260px is a deliberate compromise — taller
-   frames leave big empty bands above and below the wide diagram. */
-.project-figure {
-  height: 260px;
+/* One project per row, image beside the text. Rows are independent, so the
+   three very different shapes (portrait poster, very wide network diagram,
+   landscape wood slab) no longer have to line up with each other — which is
+   what forced a fixed frame, and the empty bands that came with it.
+   Every figure is sized to the same HEIGHT and allowed to take whatever width
+   that implies, so the rows share a rhythm with no wasted space inside them. */
+.project-rows {
   display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.project-row {
+  display: flex;
+  /* The text is usually shorter than the image; centring it splits the
+     difference above and below so it reads as padding rather than a gap
+     hanging under the text. */
   align-items: center;
-  justify-content: center;
+  gap: 26px;
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.06);
+  border-left: 2px solid #18d26e;
+  border-radius: 4px;
 }
 
-.project-figure img {
-  max-height: 100%;
-  max-width: 100%;
+.project-row .project-figure {
+  flex: 0 0 auto;
+  margin: 0;
+  background: none;
+  line-height: 0;
+}
+
+.project-row .project-figure img {
+  display: block;
+  height: 300px;
   width: auto;
-  height: auto;
+  /* Never let a very wide image crowd the text off the row. */
+  max-width: 48vw;
   object-fit: contain;
+  border-radius: 3px;
 }
 
-/* Below the breakpoint the cards stack, so there is nothing left to line up
-   and a fixed frame height would just add empty space under wide images. */
+.project-row .project-body {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.project-row .project-body p:last-child {
+  margin-bottom: 0;
+}
+
 @media (max-width: 991px) {
-  .project-figure { height: auto; }
-  .project-figure img { max-height: 340px; }
+  .project-row {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .project-row .project-figure img {
+    height: auto;
+    width: 100%;
+    max-width: 100%;
+    max-height: 340px;
+  }
 }
