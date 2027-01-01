@@ -9,7 +9,7 @@ The site has been converted from a single-section-at-a-time layout to a fully sc
 ### Layout
 - **Header/Hero**: Full-viewport intro with name, tagline, and nav. Collapses to a sticky compact bar when user scrolls past it.
 - **Spacer div** (`#header-spacer`): Dynamically sized by JS to prevent content jump when header becomes fixed.
-- **Sections flow**: About → Research → Projects → Experience → Education/CV → Teaching → Contact. Nav link order matches DOM order (fixed Aug 2026 — the nav had listed CV last while the section sat before Teaching).
+- **Sections flow**: About → Research → Experience → Education/CV → Teaching → Projects → Contact. Nav link order matches DOM order (fixed Aug 2026 — the nav had listed CV last while the section sat before Teaching).
 
 ### Section Details
 - **About**: Bio, photo carousel, contact details. Heading reads "Technical Writer | Universal Diagnostics". Bio opens with the current role, then the PhD/Blackmon Lab background, then editing and peer review. Location: Waco, TX.
@@ -87,15 +87,17 @@ in the `src` attributes — rename the files if you ever want that tidied.
 
 | Slot | File(s) |
 |---|---|
-| About carousel (6 slides) | `carousel-1.jpg` … `carousel-6.jpg` (web-sized copies of `me.jpg`, `IMG_6786`, `IMG_6516`, `IMG_3804`, `IMG_5773`, `IMG_6248`) |
+| About carousel (5 slides) | `carousel-1.jpg` … `carousel-5.jpg` (web-sized copies of `me.jpg`, `IMG_6786`, `IMG_6516`, `IMG_3804`, `IMG_5773`, `IMG_6248`) |
 | Chromosomal stasis preprint | `karyotype rates.gif`, `karyotype records.gif` |
 | Southern pine beetle | `circos.png`, `stevens elements.png` |
 | DirectRepeatR | `SSA Pathway.gif`, `Null empirical drs.gif` |
 | Thyroid review | `dio1_dio2.jpg`, `dio3.jpg`, `THSB.jpg`, `TSHR.jpg` (2 x 2 via `.pub-figure.is-grid`) |
 | Projects | `project-toysfortots.png`, `project-network.png`, `project-lotr-map.jpg` |
 
-`me.jpg` and `IMG_6248.jpg` are near-duplicates of the same graduation shot; worth dropping
-one.
+`me.jpg` and `IMG_6248.jpg` turned out to be the *same photograph* (mean pixel difference
+0.69/255 — JPEG re-encoding noise only; they differ as files because one was already in the
+repo and one came fresh off the phone). `IMG_6248` / `carousel-6.jpg` was dropped from the
+carousel in Jan 2027. The file is still in `assets/img/` but unreferenced — safe to delete.
 
 ### Carousel frame — blurred fill, no cropping
 The frame is locked to `aspect-ratio: 4 / 3`. The photos mix portrait and landscape, and
@@ -148,6 +150,19 @@ Measured, not eyeballed. Before → after, at a 1400px viewport:
 Remaining imbalances are content-driven rather than layout bugs: Experience is 936 vs 699
 (four entries on the left, three on the right) and Education/CV is 838 vs 615. Evening those
 out would mean moving entries between unrelated headings.
+
+## January 2027 — section order
+Misc. Projects moved from between Research and Experience to sit immediately **before
+Contact**, so the page runs: About → Research → Experience → Education/CV → Teaching →
+Projects → Contact. The nav link moved with it — nav order must always match DOM order, since
+the scroll-spy in main.js keys off `href` and the two drifting apart is what was wrong back in
+Aug 2026.
+
+Known pre-existing quirk, not introduced by that move: the **Contact** nav item never
+highlights. Contact is the last and shortest section, so `section.offsetTop - 120` sits past
+the maximum scroll position and the scroll-spy can never reach it. Every other section
+highlights correctly. Fixing it would mean special-casing the final section (e.g. activating
+the last nav link once `scrollY + innerHeight >= document.body.scrollHeight - 2`).
 
 ## Remaining / Future Improvements
 - Replace Google Doc CV link with a hosted PDF — the linked Google Doc is still the academic CV and does not reflect the Universal Diagnostics role
