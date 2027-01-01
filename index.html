@@ -37,7 +37,7 @@
   <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
 
   <!-- Template Main CSS File -->
-  <link href="assets/css/style.css?v=6" rel="stylesheet">
+  <link href="assets/css/style.css?v=11" rel="stylesheet">
 </head>
 
 <body>
@@ -54,6 +54,7 @@
           <li><a class="nav-link active" href="#header">Home</a></li>
           <li><a class="nav-link" href="#about">About</a></li>
           <li><a class="nav-link" href="#research">Research</a></li>
+          <li><a class="nav-link" href="#projects">Projects</a></li>
           <li><a class="nav-link" href="#experience">Experience</a></li>
           <li><a class="nav-link" href="#cv">Education/CV</a></li>
           <li><a class="nav-link" href="#teaching">Teaching</a></li>
@@ -79,8 +80,50 @@
 
       <div class="row">
         <div class="col-lg-4" data-aos="fade-right">
-          <!-- Swap this image path if needed -->
-          <img src="assets/img/me.jpg" class="img-fluid" alt="Megan Copeland headshot">
+
+          <!-- Photo carousel. To add/remove photos: add or delete a .mc-slide
+               (and its matching dot button below). Slide 1 shows by default. -->
+          <div class="mc-carousel" id="aboutCarousel" aria-roledescription="carousel" aria-label="Photos of Megan Copeland">
+
+            <div class="mc-track">
+              <div style="--bg:url(&quot;assets/img/carousel-1.jpg&quot;)" class="mc-slide is-active">
+                <img src="assets/img/carousel-1.jpg" alt="Megan Copeland in graduation regalia by the Biological Sciences Building at Texas A&amp;M">
+              </div>
+              <div style="--bg:url(&quot;assets/img/carousel-2.jpg&quot;)" class="mc-slide">
+                <img src="assets/img/carousel-2.jpg" alt="Megan Copeland outdoors in front of flowering greenery">
+              </div>
+              <div style="--bg:url(&quot;assets/img/carousel-3.jpg&quot;)" class="mc-slide">
+                <img src="assets/img/carousel-3.jpg" alt="Megan Copeland in graduation regalia with labmates on the Texas A&amp;M campus">
+              </div>
+              <div style="--bg:url(&quot;assets/img/carousel-4.jpg&quot;)" class="mc-slide">
+                <img src="assets/img/carousel-4.jpg" alt="Megan Copeland outside a building entrance">
+              </div>
+              <div style="--bg:url(&quot;assets/img/carousel-5.jpg&quot;)" class="mc-slide">
+                <img src="assets/img/carousel-5.jpg" alt="Megan Copeland at the beach at sunset">
+              </div>
+              <div style="--bg:url(&quot;assets/img/carousel-6.jpg&quot;)" class="mc-slide">
+                <img src="assets/img/carousel-6.jpg" alt="Megan Copeland in graduation regalia by the Biological Sciences building sign">
+              </div>
+            </div>
+
+            <button class="mc-arrow mc-prev" type="button" aria-label="Previous photo">
+              <i class="bi bi-chevron-left"></i>
+            </button>
+            <button class="mc-arrow mc-next" type="button" aria-label="Next photo">
+              <i class="bi bi-chevron-right"></i>
+            </button>
+
+            <div class="mc-dots" role="tablist" aria-label="Choose photo">
+              <button class="mc-dot is-active" type="button" aria-label="Photo 1"></button>
+              <button class="mc-dot" type="button" aria-label="Photo 2"></button>
+              <button class="mc-dot" type="button" aria-label="Photo 3"></button>
+              <button class="mc-dot" type="button" aria-label="Photo 4"></button>
+              <button class="mc-dot" type="button" aria-label="Photo 5"></button>
+              <button class="mc-dot" type="button" aria-label="Photo 6"></button>
+            </div>
+
+          </div>
+
         </div>
 
         <div class="col-lg-8 pt-4 pt-lg-0 content" data-aos="fade-left">
@@ -139,50 +182,127 @@
         <div class="col-lg-12">
           <h3 class="resume-title">Published</h3>
 
-          <div class="resume-item">
-            <h4>Dismantling the Paradigms of Chromosomal Stasis</h4>
-            <p><em><a href="https://www.biorxiv.org/content/10.64898/2026.04.14.718287v1"
-              target="_blank" rel="noopener">bioRxiv</a> (preprint)</em></p>
-            <p>
-              <strong>Copeland M.</strong> et al.
-              Dismantling the paradigms of chromosomal stasis across the eukaryotic tree
-              of life.
-            </p>
-          </div>
+          <!-- Paper cards: figure on the left, plain-language summary on the right.
+               Add a card by copying one .pub-card block. -->
 
-          <div class="resume-item">
-            <h4>Genome Assembly of the Southern Pine Beetle</h4>
-            <p><em><a href="https://royalsocietypublishing.org/rsos/article/11/12/240755/92436"
-              target="_blank" rel="noopener">Royal Society Open Science</a></em></p>
-            <p>
-              <strong>Copeland M.</strong> et al. Chromosome-level genome assembly of
-              <em>Dendroctonus frontalis</em> revealing the origins of gene content
-              reduction in <em>Dendroctonus</em>.
-            </p>
-          </div>
+          <article class="pub-card">
+            <div class="pub-figure">
+              <img src="assets/img/karyotype%20rates.gif"
+                alt="Dysploidy rate distributions across 55 eukaryotic clades, arranged on a phylogeny">
+              <img src="assets/img/karyotype%20records.gif"
+                alt="Haploid chromosome number records across eukaryotic clades">
+            </div>
+            <div class="pub-body">
+              <h4>Dismantling the Paradigms of Chromosomal Stasis</h4>
+              <p class="pub-meta">
+                <strong>Copeland M.</strong> et al. &middot;
+                <em><a href="https://www.biorxiv.org/content/10.64898/2026.04.14.718287v2"
+                  target="_blank" rel="noopener">bioRxiv</a> (preprint)</em>
+              </p>
+              <p>
+                Chromosome number shapes genome organization, recombination, and speciation,
+                yet how fast it evolves across the tree of life had never been measured. We
+                analyzed 63,682 karyotypes across 55 eukaryotic clades and found that dysploidy
+                rates vary 844-fold. That variation does not follow kingdom boundaries or deep
+                phylogeny &mdash; variance within clades exceeds differences between them by more
+                than an order of magnitude. Even birds, the textbook example of chromosomal
+                stasis, exceed the global median once microchromosome dynamics are resolved.
+              </p>
+              <p class="pub-link">
+                <a href="https://www.biorxiv.org/content/10.64898/2026.04.14.718287v2"
+                  target="_blank" rel="noopener">Read the paper <i class="bi bi-arrow-right-short"></i></a>
+              </p>
+            </div>
+          </article>
 
-          <div class="resume-item">
-            <h4>DirectRepeatR: R Package for Annotating Direct Repeats</h4>
-            <p><em><a href="https://f1000research.com/articles/14-1147"
-              target="_blank" rel="noopener">F1000Research</a></em></p>
-            <p>
-              <strong>Copeland M.</strong>, Barboza A., Romanowski J., Adelman Z., Blackmon H.
-              Open-source R package for annotating direct repeats in genome assemblies.
-            </p>
-          </div>
+          <article class="pub-card">
+            <div class="pub-figure">
+              <img src="assets/img/circos.png"
+                alt="Circos plot of synteny between the mountain and southern pine beetle genomes">
+              <img src="assets/img/stevens%20elements.png"
+                alt="Synteny ribbon plot aligning southern pine beetle, Tribolium and mountain pine beetle chromosomes">
+            </div>
+            <div class="pub-body">
+              <h4>Genome Assembly of the Southern Pine Beetle</h4>
+              <p class="pub-meta">
+                <strong>Copeland M.</strong> et al. &middot;
+                <em><a href="https://royalsocietypublishing.org/rsos/article/11/12/240755/92436"
+                  target="_blank" rel="noopener">Royal Society Open Science</a></em>
+              </p>
+              <p>
+                <em>Dendroctonus frontalis</em>, the southern pine beetle, is the most damaging
+                insect forest pest in the southeastern United States. Genomic data are needed to
+                understand its biology and to identify molecular targets for improved pest
+                management. We produced a chromosome-level genome assembly using long-read
+                sequencing, revealing the origins of gene content reduction in
+                <em>Dendroctonus</em>.
+              </p>
+              <p class="pub-link">
+                <a href="https://royalsocietypublishing.org/rsos/article/11/12/240755/92436"
+                  target="_blank" rel="noopener">Read the paper <i class="bi bi-arrow-right-short"></i></a>
+              </p>
+            </div>
+          </article>
 
-          <div class="resume-item">
-            <h4>Thyroid Regulation in Teleost Fish</h4>
-            <p><em><a href="https://www.sciencedirect.com/science/article/pii/S0016648026000560"
-              target="_blank" rel="noopener">General and Comparative Endocrinology</a></em></p>
-            <p>
-              Eales J.G., <strong>Copeland M.</strong>, and MacKenzie D.S.
-              Peripheral and central regulation of thyroid status in teleost fish with
-              particular reference to salmonids and smoltification.
-            </p>
-          </div>
+          <article class="pub-card">
+            <div class="pub-figure">
+              <img src="assets/img/SSA%20Pathway.gif"
+                alt="Diagram of the single-strand annealing repair pathway between direct repeats">
+              <img src="assets/img/Null%20empirical%20drs.gif"
+                alt="Null versus empirical counts of exons flanked by direct repeats in Aedes aegypti">
+            </div>
+            <div class="pub-body">
+              <h4>DirectRepeatR: An R Package for Annotating Direct Repeats</h4>
+              <p class="pub-meta">
+                <strong>Copeland M.</strong>, Barboza A., Romanowski J., Adelman Z., Blackmon H. &middot;
+                <em><a href="https://f1000research.com/articles/14-1147"
+                  target="_blank" rel="noopener">F1000Research</a></em>
+              </p>
+              <p>
+                Direct repeats in close proximity are targets of the single-strand annealing
+                pathway, a mutagenic DNA repair process that affects genome integrity.
+                DirectRepeatR is an open-source R package that scans FASTA assemblies for exact,
+                co-oriented repeats within a user-defined spacer window. Applied to the
+                <em>Aedes aegypti</em> genome, it shows that selection has acted against direct
+                repeats that flank or overlap protein-coding sequence.
+              </p>
+              <p class="pub-link">
+                <a href="https://f1000research.com/articles/14-1147"
+                  target="_blank" rel="noopener">Read the paper <i class="bi bi-arrow-right-short"></i></a>
+              </p>
+            </div>
+          </article>
 
-          <div class="resume-item">
+          <article class="pub-card">
+            <div class="pub-figure is-grid">
+              <img src="assets/img/dio1_dio2.jpg" alt="Gene tree of dio1 and dio2 paralogs across salmonids">
+              <img src="assets/img/dio3.jpg" alt="Gene tree of dio3 paralogs across salmonids">
+              <img src="assets/img/THSB.jpg" alt="Gene tree of thyroid-stimulating hormone beta paralogs">
+              <img src="assets/img/TSHR.jpg" alt="Gene tree of thyroid-stimulating hormone receptor paralogs">
+            </div>
+            <div class="pub-body">
+              <h4>Thyroid Regulation in Teleost Fish</h4>
+              <p class="pub-meta">
+                Eales J.G., <strong>Copeland M.</strong>, MacKenzie D.S. &middot;
+                <em><a href="https://www.sciencedirect.com/science/article/pii/S0016648026000560"
+                  target="_blank" rel="noopener">General and Comparative Endocrinology</a></em>
+              </p>
+              <p>
+                This review finds that teleost fish rely heavily on peripheral mechanisms to
+                regulate active T3. Salmonids carry multiple deiodinase paralogs as a consequence
+                of their tetraploid genome, which may have tissue- or species-specific roles in
+                limiting thyroid hormone activity. Fish share the mammalian HPT-axis system, but
+                their thyroid regulation is considerably more flexible, and the precise role of
+                central TSH control remains unclear.
+              </p>
+              <p class="pub-link">
+                <a href="https://www.sciencedirect.com/science/article/pii/S0016648026000560"
+                  target="_blank" rel="noopener">Read the paper <i class="bi bi-arrow-right-short"></i></a>
+              </p>
+            </div>
+          </article>
+
+          <div class="resume-item mt-4">
             <h4>Forensic Case Report for the Bonner County Coroner</h4>
             <p><em><a href="https://scholarworks.umt.edu/cgi/viewcontent.cgi?article=12918&context=etd"
               target="_blank" rel="noopener">University of Montana ScholarWorks</a> &middot; M.A. Thesis</em></p>
@@ -218,6 +338,66 @@
 
     </div>
   </section><!-- End Research Section -->
+
+  <!-- ======= Misc. Projects Section ======= -->
+  <section id="projects" class="resume">
+    <div class="container">
+
+      <div class="section-title">
+        <h2>Projects</h2>
+        <p>Visualization, design, and outreach work</p>
+      </div>
+
+      <p class="projects-intro">
+        A collection of smaller projects from outside my main research &mdash; some through
+        volunteering and outreach, some simply out of personal interest. They span data
+        visualizations, posters, and writing in a range of styles, and together they give
+        a sense of the work I enjoy doing beyond the lab.
+      </p>
+
+      <div class="row">
+
+        <div class="col-lg-6">
+          <article class="project-card">
+            <div class="project-figure">
+              <img src="assets/img/project-toysfortots.png" alt="USBC Toys for Tots doubles tournament poster">
+            </div>
+            <h4>USBC Toys for Tots Poster</h4>
+            <p>
+              A lot of my family bowls, some recreationally and some competitively. When word
+              got around that I do visualization work, one of them asked if I could make a flyer
+              for the local USBC's annual doubles tournament, which doubles as a Toys for Tots
+              drive &mdash; every entry includes a new, unwrapped toy.
+            </p>
+            <p>
+              I designed it in full holiday mode: ornaments, string lights, evergreen trim, and
+              a box of toys, with a set of bowling pins to capture both sides of the event.
+            </p>
+          </article>
+        </div>
+
+        <div class="col-lg-6">
+          <article class="project-card">
+            <div class="project-figure">
+              <img src="assets/img/project-network.png" alt="Network diagram of Texas A&amp;M faculty research areas">
+            </div>
+            <h4>Faculty Network Diagram</h4>
+            <p>
+              I built this network diagram to give incoming students a quick overview of the
+              research areas represented by faculty at Texas A&amp;M. Each faculty member is
+              connected to the domains they work in, highlighting both the breadth of research
+              available and the overlap between areas.
+            </p>
+            <p>
+              The goal was to make it easier for new students to explore potential research
+              directions and find faculty whose interests align with their own.
+            </p>
+          </article>
+        </div>
+
+      </div>
+    </div>
+  </section><!-- End Misc. Projects Section -->
 
   <!-- ======= Experience Section ======= -->
   <section id="experience" class="resume">
@@ -545,7 +725,8 @@
   <script src="assets/vendor/php-email-form/validate.js"></script>
 
   <!-- Template Main JS File -->
-  <script src="assets/js/main.js?v=5"></script>
+  <script src="assets/js/main.js?v=6"></script>
+  <script src="assets/js/carousel.js?v=2"></script>
 
 </body>
 

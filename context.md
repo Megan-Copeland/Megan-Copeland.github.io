@@ -9,10 +9,10 @@ The site has been converted from a single-section-at-a-time layout to a fully sc
 ### Layout
 - **Header/Hero**: Full-viewport intro with name, tagline, and nav. Collapses to a sticky compact bar when user scrolls past it.
 - **Spacer div** (`#header-spacer`): Dynamically sized by JS to prevent content jump when header becomes fixed.
-- **Sections flow**: About → Research → Experience → Education/CV → Teaching → Contact. Nav link order matches DOM order (fixed Aug 2026 — the nav had listed CV last while the section sat before Teaching).
+- **Sections flow**: About → Research → Projects → Experience → Education/CV → Teaching → Contact. Nav link order matches DOM order (fixed Aug 2026 — the nav had listed CV last while the section sat before Teaching).
 
 ### Section Details
-- **About**: Bio, headshot, contact details. Heading reads "Technical Writer | Universal Diagnostics". Bio opens with the current role, then the PhD/Blackmon Lab background, then editing and peer review. Location: Waco, TX.
+- **About**: Bio, photo carousel, contact details. Heading reads "Technical Writer | Universal Diagnostics". Bio opens with the current role, then the PhD/Blackmon Lab background, then editing and peer review. Location: Waco, TX.
 - **Research**: Stacked-row layout (full-width sections) — Published, then In Preparation. The "Under Review" heading was removed in Aug 2026 when it became empty; re-add it if a manuscript goes back out. Each project listed with title, authors, and description. Published items link to journals. "Dismantling the Paradigms of Chromosomal Stasis" (retitled Dec 2026 to match the resume; was "Rates of Chromosome Number Evolution Across Eukaryotes") is listed first under Published as a bioRxiv preprint (marked "(preprint)") — swap the link when the peer-reviewed version lands. Thyroid Regulation in Teleost Fish (Eales, Copeland, MacKenzie) is listed under Published with a link to *General and Comparative Endocrinology* (ScienceDirect).
 - **Experience**: Two-column, writing-first as of Dec 2026 — left is "Writing, Editing & Industry" (Technical Writer at Universal Diagnostics, JEI Assistant Copy Editor, GSA Peer Reviewer 2025–2026, Invited Speaker); right is "Research & Academic" (Graduate Research Assistant 2022–2026, Forensic Casework, Operation ID). The columns were swapped so the current career shows first.
 - **Teaching & Mentorship**: Research mentees (6 named students with topics) and TA history
@@ -31,6 +31,7 @@ The site has been converted from a single-section-at-a-time layout to a fully sc
 - `index.html` — all content changes
 - `assets/css/style.css` — scrollable layout CSS; background-image overlay
 - `assets/js/main.js` — scroll-based navigation JS
+- `assets/js/carousel.js` — About-section photo carousel (standalone on purpose)
 - `portfolio-details.html` — replaced with redirect to index.html
 - `context.md` — this file
 
@@ -54,9 +55,87 @@ The site has been converted from a single-section-at-a-time layout to a fully sc
 - Background image (`assets/img/bg1.jpg`, chromosomes + skull): kept, but dimmed with a 50% dark overlay in `body::before` in style.css so the name, tagline and nav read clearly over it. The image file is untouched — adjust or delete the `linear-gradient` layer to change or undo. Bumped the style.css cache-buster to `?v=6` in index.html.
 - Skills: added technical/regulatory writing, editing & review, scientific communication, and a Tools row (Word/Excel/PowerPoint, Adobe Acrobat, QT9, Confluence, Editorial Manager, ScholarOne); added RMarkdown
 
+## January 2027 Changes (ported from the Google Sites portfolio)
+Megan has a second, unpublished portfolio at Google Sites (personal Google account,
+site id 1XuhEbzxZP4woXGq4R-FyKWZoubb-1jsb, "Portfolio"). Three things were ported here:
+
+- **About carousel**: the single headshot became a 5-slide carousel (`.mc-carousel` in
+  index.html). Arrows appear on hover, dots below, auto-advance every 6s, pauses on
+  hover/focus, honours `prefers-reduced-motion`, wraps at both ends, arrow-key support.
+  A slide whose image 404s removes itself and its dot, so missing files degrade cleanly.
+  Add or remove a photo by adding/removing a `.mc-slide` **and** its matching `.mc-dot`.
+- **Publications as cards**: the four papers with plain-language summaries are now
+  `.pub-card` blocks (figure left, summary right, "Read the paper" link). The M.A. thesis
+  and the In Preparation items stay as plain `.resume-item` entries. Summary text was
+  adapted from the Google Site.
+- **Projects section** (`#projects`, nav label "Projects"): sits between Research and
+  Experience, holding the USBC Toys for Tots poster and the faculty network diagram.
+
+Also: the bioRxiv preprint link was updated v1 → **v2** (the Google Site had the newer one).
+
+### carousel.js is a separate file on purpose
+The carousel lives in `assets/js/carousel.js`, not `main.js`. An uncaught error anywhere
+in a script aborts the remainder of **that file** — `main.js` calls `new Swiper(...)` and
+GLightbox, so if a vendor library ever fails to load, everything after that point in
+main.js silently stops running. A separate file is immune to that. (Found the hard way:
+the carousel was initially appended to main.js and was dead in testing.)
+
+### Images (as wired up, January 2027)
+Megan supplied her own originals rather than the placeholder filenames, so index.html
+points at her names directly. Note the spaces in some filenames are URL-encoded as `%20`
+in the `src` attributes — rename the files if you ever want that tidied.
+
+| Slot | File(s) |
+|---|---|
+| About carousel (6 slides) | `carousel-1.jpg` … `carousel-6.jpg` (web-sized copies of `me.jpg`, `IMG_6786`, `IMG_6516`, `IMG_3804`, `IMG_5773`, `IMG_6248`) |
+| Chromosomal stasis preprint | `karyotype rates.gif`, `karyotype records.gif` |
+| Southern pine beetle | `circos.png`, `stevens elements.png` |
+| DirectRepeatR | `SSA Pathway.gif`, `Null empirical drs.gif` |
+| Thyroid review | `dio1_dio2.jpg`, `dio3.jpg`, `THSB.jpg`, `TSHR.jpg` (2 x 2 via `.pub-figure.is-grid`) |
+| Projects | `project-toysfortots.png`, `project-network.png` (from Megan's screenshots) |
+
+`me.jpg` and `IMG_6248.jpg` are near-duplicates of the same graduation shot; worth dropping
+one.
+
+### Carousel frame — blurred fill, no cropping
+The frame is locked to `aspect-ratio: 4 / 3`. The photos mix portrait and landscape, and
+cropping them to fit was rejected (it cut the certificate out of the award photo). Instead
+each slide shows the whole image with `object-fit: contain` over a `::before` layer holding
+a blurred, darkened copy of the same photo at `cover` size — so the frame is filled, nothing
+is cut, and there are no dead bars.
+
+Each slide supplies its own backdrop via an inline `--bg` custom property in index.html that
+must match that slide's `<img src>`. **If you add or swap a photo, update both.** To revert
+to cropping, delete the `.mc-slide::before` rule and set `object-fit: cover`.
+
+### Image optimization
+Originals were 16.6 MB total (phone photos up to 4.6 MB). Web copies are capped at 1600px on
+the long edge, JPEG q82, progressive, EXIF rotation baked in and metadata stripped: 3.2 MB
+total. The original `IMG_*.jpg` files are still in `assets/img/` and are no longer referenced
+— safe to delete in Finder.
+
+Note: macOS screenshot filenames contain a narrow no-break space (U+202F) before AM/PM, which
+breaks plain-text path matching. The two project screenshots were renamed on import.
+
+### Publication card layout
+Summary first, figures in a full-width row underneath (`.pub-body { order: 1 }`,
+`.pub-figure { order: 2 }`). The figures were originally in a narrow 280px side column,
+which made dense phylogenies and circos plots unreadable and left a large empty gap beside
+them, since the figure column ran much taller than the text.
+
 ## Remaining / Future Improvements
 - Replace Google Doc CV link with a hosted PDF — the linked Google Doc is still the academic CV and does not reflect the Universal Diagnostics role
 - Consider adding Leadership & Outreach section
 - Update the bioRxiv preprint entry to the journal version once accepted
 - The Research section subtitle still reads "Current projects by stage"; consider softening now that the in-prep work is from the PhD
 - Consider a writing-samples section (IFUs/protocols are likely confidential, but published pieces and JEI work are showable)
+- Add `project-toysfortots.png` and `project-network.png`; they are the only images still missing
+- Decide what happens to the Google Sites portfolio now that its best parts are here — it is
+  still unpublished, still says "academic publishing", and has no Universal Diagnostics role
+- The Google Site's blog posts (All Things Science, The Ph.D. Path) have no home here yet;
+  they are the strongest writing samples on either site
+- Typos found on the Google Site and not yet fixed there: "there findings" / an unfinished
+  sentence ("but I never felt.") on About; "this questions" and "grad school school" on
+  The Ph.D. Path; "a astounding" on All Things Science; a sentence fragment starting
+  "DirectRepeateR, an open-source R package". Also the package is spelled DirectRepeatR here
+  and DirectRepeateR on the Google Site and resume
