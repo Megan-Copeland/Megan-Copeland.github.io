@@ -1407,7 +1407,6 @@ section .container {
 # Projects section
 --------------------------------------------------------------*/
 .projects-intro {
-  max-width: 820px;
   margin-bottom: 28px;
 }
 
@@ -1426,20 +1425,72 @@ section .container {
   overflow: hidden;
 }
 
-.project-figure img {
-  display: block;
-  width: 100%;
-  /* Cap the height so a tall poster and a wide diagram sit in cards of
-     similar height; 'contain' keeps each image whole rather than cropping. */
-  height: auto;
-  max-height: 420px;
-  object-fit: contain;
-}
-
 .project-card h4 {
   font-size: 18px;
   font-weight: 600;
   text-transform: uppercase;
   color: #18d26e;
   margin-bottom: 10px;
+}
+
+/*--------------------------------------------------------------
+# About: contact list under the carousel
+--------------------------------------------------------------*/
+/* The carousel alone left roughly 340px of empty column beside the much
+   taller bio, so the contact details moved here from under the text. */
+.about .about-contact {
+  list-style: none;
+  padding: 0;
+  margin: 18px 0 0 0;
+}
+
+.about .about-contact li {
+  padding-bottom: 10px;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.about .about-contact i {
+  font-size: 16px;
+  margin-right: 2px;
+  color: #18d26e;
+  line-height: 0;
+}
+
+/* Long values (email, ORCID) must not spill out of the narrow column. */
+.about .about-contact span,
+.about .about-contact a {
+  word-break: break-word;
+}
+
+/*--------------------------------------------------------------
+# Projects: equal-height figure frames
+--------------------------------------------------------------*/
+/* The three figures have very different shapes: a portrait poster, a very wide
+   network diagram, and a landscape wood slab. Left at natural heights their
+   headings sat at different levels. A fixed frame lines all three up, with each
+   image centred and never cropped. 260px is a deliberate compromise — taller
+   frames leave big empty bands above and below the wide diagram. */
+.project-figure {
+  height: 260px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.project-figure img {
+  max-height: 100%;
+  max-width: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+/* Below the breakpoint the cards stack, so there is nothing left to line up
+   and a fixed frame height would just add empty space under wide images. */
+@media (max-width: 991px) {
+  .project-figure { height: auto; }
+  .project-figure img { max-height: 340px; }
 }

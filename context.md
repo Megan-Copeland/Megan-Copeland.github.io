@@ -92,7 +92,7 @@ in the `src` attributes — rename the files if you ever want that tidied.
 | Southern pine beetle | `circos.png`, `stevens elements.png` |
 | DirectRepeatR | `SSA Pathway.gif`, `Null empirical drs.gif` |
 | Thyroid review | `dio1_dio2.jpg`, `dio3.jpg`, `THSB.jpg`, `TSHR.jpg` (2 x 2 via `.pub-figure.is-grid`) |
-| Projects | `project-toysfortots.png`, `project-network.png` (from Megan's screenshots) |
+| Projects | `project-toysfortots.png`, `project-network.png`, `project-lotr-map.jpg` |
 
 `me.jpg` and `IMG_6248.jpg` are near-duplicates of the same graduation shot; worth dropping
 one.
@@ -122,6 +122,35 @@ Summary first, figures in a full-width row underneath (`.pub-body { order: 1 }`,
 `.pub-figure { order: 2 }`). The figures were originally in a narrow 280px side column,
 which made dense phylogenies and circos plots unreadable and left a large empty gap beside
 them, since the figure column ran much taller than the text.
+
+## Layout pass (January 2027) — alignment and dead space
+Measured, not eyeballed. Before → after, at a 1400px viewport:
+
+- **About**: the carousel left ~336px of empty column beside the much taller bio. The contact
+  list (email / location / website / ORCID) moved out of the bio column to sit under the
+  carousel (`ul.about-contact`). Column content heights are now 457 vs 447 — effectively level.
+- **Projects intro**: had `max-width: 820px` inside a 1320px container, stopping ~500px short
+  of the right margin. Max-width removed; it now runs flush with the cards.
+- **Project cards**: the figures differed by ~171px in natural height, so the headings sat at
+  different levels. `.project-figure` is now a fixed frame with the image centred and
+  contained — headings align, cards are equal height, nothing is cropped. Below 991px the
+  cards stack, so the frame collapses to `auto` (a fixed height there would only add empty
+  space under the wide diagram).
+
+  The frame is **260px**, chosen by measurement rather than taste: with three cards across,
+  the very wide network diagram wasted 203px inside a 360px frame, 123px at 280px, and 83px
+  at 260px. Going lower starts shrinking the poster too much. If a project is ever added or
+  removed, re-check this number — it depends on the card width, which depends on how many
+  cards share the row.
+
+- **Third project added** (Jan 2027): Middle-earth map in pyrography. The section moved from
+  two `col-lg-6` cards to three `col-lg-4` so nothing is orphaned on its own row.
+- **Education/CV**: Education alone left ~390px of gap beside Skills + Awards. Awards moved to
+  the left column under Education; imbalance 435 → 223.
+
+Remaining imbalances are content-driven rather than layout bugs: Experience is 936 vs 699
+(four entries on the left, three on the right) and Education/CV is 838 vs 615. Evening those
+out would mean moving entries between unrelated headings.
 
 ## Remaining / Future Improvements
 - Replace Google Doc CV link with a hosted PDF — the linked Google Doc is still the academic CV and does not reflect the Universal Diagnostics role
