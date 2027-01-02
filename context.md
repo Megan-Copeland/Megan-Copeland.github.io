@@ -164,9 +164,29 @@ the maximum scroll position and the scroll-spy can never reach it. Every other s
 highlights correctly. Fixing it would mean special-casing the final section (e.g. activating
 the last nav link once `scrollY + innerHeight >= document.body.scrollHeight - 2`).
 
+## January 2027 — abstracts added to Research
+Plain-language summaries added to the entries that had none. Source text came from Megan's own
+abstracts.
+
+- **Forensic case report** (published): full summary including findings — MNI of one, likely
+  male, mixed European/Asian skeletal characteristics, 25–35 years, 5'1"–5'6".
+- **In Preparation entries**: summaries deliberately stop before the results. Megan asked for
+  background, question and approach only, since the work is unpublished. If you extend these,
+  keep results out until each paper is public.
+- **New In Preparation entry**: "Phylogenetic Distribution and Biological Trends Associated
+  with Alternative Forms of Meiosis" (the achiasmy dataset). **No author list** — authorship is
+  still to be determined and Megan is a middle author, so none was invented. Add it when known.
+- **Selfing paper descriptor corrected**: the site read "Self-compatibility weakens barriers to
+  karyotypic change and increases the rate of chromosome evolution in angiosperms", which
+  asserts a positive result the abstract explicitly contradicts ("transitions to
+  self-compatibility do not uniformly accelerate chromosome number evolution across
+  angiosperms"). Replaced with a neutral line: "Mating system and the tempo of chromosome
+  number evolution in angiosperms."
+
 ## Remaining / Future Improvements
 - Replace Google Doc CV link with a hosted PDF — the linked Google Doc is still the academic CV and does not reflect the Universal Diagnostics role
 - Consider adding Leadership & Outreach section
+- Add the author list to the alternative-forms-of-meiosis entry once it is settled
 - Update the bioRxiv preprint entry to the journal version once accepted
 - The Research section subtitle still reads "Current projects by stage"; consider softening now that the in-prep work is from the PhD
 - Consider a writing-samples section (IFUs/protocols are likely confidential, but published pieces and JEI work are showable)
